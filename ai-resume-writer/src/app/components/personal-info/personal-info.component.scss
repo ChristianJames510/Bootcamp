@@ -1,0 +1,120 @@
+.personal-info-card {
+  max-width: 800px;
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+  mat-card-header {
+    margin-bottom: 20px;
+    
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      color: #2c3e50;
+      
+      mat-icon {
+        color: #3498db;
+      }
+    }
+    
+    mat-card-subtitle {
+      color: #7f8c8d;
+      margin-top: 8px;
+    }
+  }
+}
+
+.personal-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  flex: 1;
+  
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+mat-form-field {
+  .mat-mdc-form-field-subscript-wrapper {
+    margin-top: 4px;
+  }
+}
+
+mat-card-actions {
+  padding: 16px 24px;
+  gap: 12px;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .personal-info-card {
+    margin: 10px;
+    
+    mat-card-content {
+      padding: 16px;
+    }
+  }
+  
+  mat-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// Form validation styles
+.mat-mdc-form-field.mat-form-field-invalid {
+  .mat-mdc-text-field-wrapper {
+    .mat-mdc-form-field-flex {
+      .mat-mdc-floating-label {
+        color: #f44336;
+      }
+    }
+  }
+}
+
+// Custom styling for better UX
+.mat-mdc-raised-button.mat-primary {
+  background-color: #3498db;
+  
+  &:hover {
+    background-color: #2980b9;
+  }
+}
+
+.mat-mdc-button.mat-warn {
+  color: #e74c3c;
+  
+  &:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+  }
+}

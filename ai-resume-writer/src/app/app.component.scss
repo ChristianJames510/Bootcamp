@@ -1,0 +1,365 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  .toolbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 16px;
+    
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      
+      .app-icon {
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+      
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+    }
+    
+    .toolbar-actions {
+      .clear-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.8);
+        
+        &:hover {
+          color: white;
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+      }
+    }
+  }
+}
+
+.progress-container {
+  position: relative;
+  background-color: white;
+  border-bottom: 1px solid #e0e0e0;
+  
+  .completion-progress {
+    height: 4px;
+    
+    ::ng-deep .mat-mdc-progress-bar-fill::after {
+      background-color: #4caf50;
+    }
+  }
+  
+  .progress-text {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 500;
+  }
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  gap: 0;
+  
+  @media (max-width: 968px) {
+    flex-direction: column;
+  }
+}
+
+.side-nav {
+  width: 320px;
+  background-color: white;
+  border-right: 1px solid #e0e0e0;
+  padding: 24px 0;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  
+  @media (max-width: 968px) {
+    width: 100%;
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .nav-header {
+    padding: 0 24px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 16px;
+    
+    h3 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+  }
+  
+  .nav-list {
+    padding: 0;
+    
+    .nav-item {
+      cursor: pointer;
+      padding: 16px 24px;
+      border-left: 4px solid transparent;
+      transition: all 0.2s ease;
+      margin-bottom: 4px;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+      
+      &.active {
+        background-color: #e3f2fd;
+        border-left-color: #2196f3;
+        
+        .nav-label {
+          color: #1976d2;
+          font-weight: 600;
+        }
+        
+        .nav-icon {
+          color: #1976d2;
+        }
+      }
+      
+      &.completed {
+        .step-number {
+          background-color: #4caf50;
+          color: white;
+        }
+        
+        .nav-label {
+          color: #2e7d32;
+        }
+      }
+      
+      .nav-item-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        
+        .nav-item-left {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          
+          .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+          }
+          
+          .nav-icon {
+            color: #666;
+            transition: color 0.2s ease;
+          }
+        }
+        
+        .nav-item-info {
+          flex: 1;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          
+          .nav-label {
+            font-size: 0.95rem;
+            color: #34495e;
+            transition: all 0.2s ease;
+          }
+          
+          .nav-status {
+            .status-icon {
+              font-size: 18px;
+              width: 18px;
+              height: 18px;
+              
+              &.completed {
+                color: #4caf50;
+              }
+              
+              &.current {
+                color: #2196f3;
+              }
+              
+              &.pending {
+                color: #bdbdbd;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .quick-stats {
+    margin-top: 32px;
+    padding: 0 24px;
+    
+    h4 {
+      margin: 0 0 16px 0;
+      color: #2c3e50;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        text-align: center;
+        
+        mat-icon {
+          color: #3498db;
+          margin-bottom: 4px;
+        }
+        
+        .stat-value {
+          font-size: 1.2rem;
+          font-weight: bold;
+          color: #2c3e50;
+        }
+        
+        .stat-label {
+          font-size: 0.8rem;
+          color: #7f8c8d;
+        }
+      }
+    }
+  }
+}
+
+.content-area {
+  flex: 1;
+  padding: 0;
+  background-color: #f5f7fa;
+  min-height: calc(100vh - 120px);
+  
+  @media (max-width: 968px) {
+    min-height: auto;
+  }
+}
+
+.app-footer {
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px 0;
+  margin-top: auto;
+  
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .footer-links {
+      span {
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// Responsive design for mobile
+@media (max-width: 600px) {
+  .app-toolbar .toolbar-content {
+    padding: 0 12px;
+    
+    .app-title h1 {
+      font-size: 1.2rem;
+    }
+  }
+  
+  .side-nav {
+    padding: 16px 0;
+    
+    .nav-header {
+      padding: 0 16px 12px;
+    }
+    
+    .nav-list .nav-item {
+      padding: 12px 16px;
+    }
+    
+    .quick-stats {
+      padding: 0 16px;
+    }
+  }
+}
+
+// Custom scrollbar for side nav
+.side-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.side-nav::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.side-nav::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.side-nav::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}

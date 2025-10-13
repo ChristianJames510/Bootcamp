@@ -1,0 +1,161 @@
+<mat-card class="skills-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>psychology</mat-icon>
+      Skills & Competencies
+    </mat-card-title>
+    <mat-card-subtitle>
+      Add your technical skills, soft skills, and languages
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Skills Form -->
+    <form [formGroup]="skillForm" class="skills-form">
+      <!-- Skill Name with Autocomplete -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Skill Name</mat-label>
+        <input 
+          matInput 
+          formControlName="name" 
+          placeholder="e.g., JavaScript, Leadership, Spanish"
+          [matAutocomplete]="skillAuto"
+          required>
+        <mat-icon matSuffix>lightbulb</mat-icon>
+        <mat-autocomplete #skillAuto="matAutocomplete">
+          <mat-option *ngFor="let skill of filteredSkills" [value]="skill" (onSelectionChange)="addPredefinedSkill(skill)">
+            {{ skill }}
+          </mat-option>
+        </mat-autocomplete>
+        <mat-error *ngIf="name?.hasError('required')">
+          Skill name is required
+        </mat-error>
+        <mat-error *ngIf="name?.hasError('minlength')">
+          Skill name must be at least 2 characters long
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Category and Level Row -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="category" required>
+            <mat-option *ngFor="let category of skillCategories" [value]="category">
+              {{ category }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matSuffix>category</mat-icon>
+          <mat-error *ngIf="category?.hasError('required')">
+            Category is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Proficiency Level</mat-label>
+          <mat-select formControlName="level" required>
+            <mat-option *ngFor="let level of skillLevels" [value]="level">
+              <span [style.color]="getSkillLevelColor(level)">● </span>{{ level }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matSuffix>trending_up</mat-icon>
+          <mat-error *ngIf="level?.hasError('required')">
+            Proficiency level is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button mat-button type="button" (click)="resetForm()" color="warn">
+        <mat-icon>clear</mat-icon>
+        {{ editingIndex >= 0 ? 'Cancel' : 'Clear' }}
+      </button>
+      <button mat-raised-button type="button" (click)="addSkill()" color="primary" [disabled]="skillForm.invalid">
+        <mat-icon>{{ editingIndex >= 0 ? 'save' : 'add' }}</mat-icon>
+        {{ editingIndex >= 0 ? 'Update Skill' : 'Add Skill' }}
+      </button>
+    </div>
+
+    <!-- Quick Add Popular Skills -->
+    <div class="quick-add-section">
+      <h4>Quick Add Popular Skills</h4>
+      <div class="quick-skills-grid">
+        <mat-chip-set>
+          <mat-chip 
+            *ngFor="let skill of commonSkills.slice(0, 12)" 
+            (click)="addPredefinedSkill(skill)"
+            [disabled]="isSkillAlreadyAdded(skill)">
+            {{ skill }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+    </div>
+
+    <!-- Existing Skills Display -->
+    <div *ngIf="skills.length > 0" class="existing-skills">
+      <h3>Your Skills</h3>
+      
+      <!-- Skills by Category -->
+      <div *ngFor="let category of getAllCategories()" class="skills-category">
+        <h4 class="category-title">
+          <mat-icon>{{ category === 'Technical' ? 'code' : category === 'Soft' ? 'people' : category === 'Language' ? 'translate' : 'more_horiz' }}</mat-icon>
+          {{ category }} Skills
+        </h4>
+        
+        <div class="skills-grid">
+          <div 
+            *ngFor="let skill of getSkillsByCategory(category); let i = index" 
+            class="skill-chip"
+            [class.editing]="editingIndex === skills.indexOf(skill)">
+            
+            <div class="skill-info">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level" [style.color]="getSkillLevelColor(skill.level)">
+                ● {{ skill.level }}
+              </span>
+            </div>
+            
+            <div class="skill-actions">
+              <button mat-icon-button (click)="editSkill(skills.indexOf(skill))" color="primary" size="small">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button (click)="deleteSkill(skills.indexOf(skill))" color="warn" size="small">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="skills.length === 0" class="no-skills">
+      <mat-icon>psychology_off</mat-icon>
+      <p>No skills added yet. Start by adding your key competencies using the form above or quick-add buttons.</p>
+    </div>
+
+    <!-- Skills Summary -->
+    <div *ngIf="skills.length > 0" class="skills-summary">
+      <h4>Skills Summary</h4>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <span class="stat-number">{{ skills.length }}</span>
+          <span class="stat-label">Total Skills</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ getSkillsByCategory('Technical').length }}</span>
+          <span class="stat-label">Technical</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ getSkillsByCategory('Soft').length }}</span>
+          <span class="stat-label">Soft Skills</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ getAdvancedSkillsCount() }}</span>
+          <span class="stat-label">Advanced+</span>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

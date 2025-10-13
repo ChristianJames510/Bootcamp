@@ -1,0 +1,96 @@
+<div class="app-container">
+  <!-- Header Toolbar -->
+  <mat-toolbar color="primary" class="app-toolbar">
+    <div class="toolbar-content">
+      <div class="app-title">
+        <mat-icon class="app-icon">auto_awesome</mat-icon>
+        <h1>{{ title }}</h1>
+      </div>
+      
+      <div class="toolbar-actions">
+        <button mat-button (click)="clearAllData()" class="clear-button">
+          <mat-icon>clear_all</mat-icon>
+          Clear All
+        </button>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <mat-progress-bar 
+      mode="determinate" 
+      [value]="getCompletionPercentage()"
+      class="completion-progress">
+    </mat-progress-bar>
+    <span class="progress-text">{{ getCompletionPercentage() }}% Complete</span>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <!-- Side Navigation -->
+    <nav class="side-nav">
+      <div class="nav-header">
+        <h3>Resume Builder Steps</h3>
+      </div>
+      
+      <mat-list class="nav-list">
+        <mat-list-item 
+          *ngFor="let item of navigationItems; let i = index" 
+          class="nav-item"
+          [class.active]="isCurrentRoute(item.path)"
+          [class.completed]="item.completed"
+          (click)="navigateTo(item.path)">
+          
+          <div class="nav-item-content">
+            <div class="nav-item-left">
+              <div class="step-number">{{ i + 1 }}</div>
+              <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+            </div>
+            
+            <div class="nav-item-info">
+              <span class="nav-label">{{ item.label }}</span>
+              <div class="nav-status">
+                <mat-icon *ngIf="item.completed" class="status-icon completed">check_circle</mat-icon>
+                <mat-icon *ngIf="!item.completed && isCurrentRoute(item.path)" class="status-icon current">radio_button_checked</mat-icon>
+                <mat-icon *ngIf="!item.completed && !isCurrentRoute(item.path)" class="status-icon pending">radio_button_unchecked</mat-icon>
+              </div>
+            </div>
+          </div>
+        </mat-list-item>
+      </mat-list>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <h4>Quick Stats</h4>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <mat-icon>work</mat-icon>
+            <span class="stat-value">{{ resumeDataService.getCurrentResumeData().workExperience.length }}</span>
+            <span class="stat-label">Jobs</span>
+          </div>
+          <div class="stat-item">
+            <mat-icon>psychology</mat-icon>
+            <span class="stat-value">{{ resumeDataService.getCurrentResumeData().skills.length }}</span>
+            <span class="stat-label">Skills</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 AI Resume Writer. Built with Angular 18 & Material Design.</p>
+      <div class="footer-links">
+        <span>Made with ❤️ for job seekers</span>
+      </div>
+    </div>
+  </footer>
+</div>

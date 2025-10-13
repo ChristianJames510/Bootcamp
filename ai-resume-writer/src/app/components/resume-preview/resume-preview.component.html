@@ -1,0 +1,199 @@
+<mat-card class="preview-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>preview</mat-icon>
+      Resume Preview & Export
+    </mat-card-title>
+    <mat-card-subtitle>
+      Generate your AI-enhanced resume and export as PDF
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Completion Status -->
+    <div class="completion-status">
+      <h4>Resume Completion Status</h4>
+      <div class="status-bar">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getCompletionStatus().percentage"></div>
+        </div>
+        <span class="status-text">
+          {{ getCompletionStatus().completed }}/{{ getCompletionStatus().total }} sections completed 
+          ({{ getCompletionStatus().percentage }}%)
+        </span>
+      </div>
+      
+      <div class="status-items">
+        <div class="status-item" [class.completed]="resumeData?.personalInfo?.fullName && resumeData?.personalInfo?.email">
+          <mat-icon>{{ resumeData?.personalInfo?.fullName && resumeData?.personalInfo?.email ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+          Personal Information
+        </div>
+        <div class="status-item" [class.completed]="(resumeData?.workExperience?.length || 0) > 0">
+          <mat-icon>{{ (resumeData?.workExperience?.length || 0) > 0 ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+          Work Experience ({{ resumeData?.workExperience?.length || 0 }} entries)
+        </div>
+        <div class="status-item" [class.completed]="(resumeData?.skills?.length || 0) > 0">
+          <mat-icon>{{ (resumeData?.skills?.length || 0) > 0 ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+          Skills ({{ resumeData?.skills?.length || 0 }} skills)
+        </div>
+        <div class="status-item" [class.completed]="isDataComplete">
+          <mat-icon>{{ isDataComplete ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+          Ready for Generation
+        </div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Generation Section -->
+    <div class="generation-section">
+      <div class="generation-header">
+        <h4>AI Resume Generation</h4>
+        <div class="generation-actions">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            (click)="generateResume()" 
+            [disabled]="!isDataComplete || isGenerating">
+            <mat-icon>{{ isGenerating ? '' : 'auto_awesome' }}</mat-icon>
+            <mat-spinner *ngIf="isGenerating" diameter="20"></mat-spinner>
+            {{ isGenerating ? 'Generating...' : (generatedResume ? 'Regenerate Resume' : 'Generate Resume') }}
+          </button>
+          
+          <button 
+            *ngIf="generatedResume" 
+            mat-button 
+            color="accent" 
+            (click)="regenerateResume()" 
+            [disabled]="isGenerating">
+            <mat-icon>refresh</mat-icon>
+            New Version
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="!isDataComplete && !isGenerating" class="incomplete-notice">
+        <mat-icon>info</mat-icon>
+        <p>Please complete the required sections above before generating your resume.</p>
+      </div>
+
+      <div *ngIf="isGenerating" class="generating-notice">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>AI is analyzing your information and crafting your professional resume...</p>
+        <small>This may take a few seconds</small>
+      </div>
+    </div>
+
+    <!-- Resume Preview -->
+    <div *ngIf="generatedResume && !isGenerating" class="resume-preview">
+      <div class="preview-header">
+        <h4>Generated Resume Preview</h4>
+        <div class="export-actions">
+          <button mat-button (click)="previewPDF()" color="primary">
+            <mat-icon>visibility</mat-icon>
+            Preview PDF
+          </button>
+          <button mat-raised-button (click)="downloadPDF()" color="accent">
+            <mat-icon>download</mat-icon>
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-content">
+        <!-- Personal Information -->
+        <div class="resume-section">
+          <div class="personal-header">
+            <h2 class="name">{{ generatedResume.data.personalInfo.fullName }}</h2>
+            <div class="contact-info">
+              <span>{{ generatedResume.data.personalInfo.email }}</span>
+              <span *ngIf="generatedResume.data.personalInfo.phone"> | {{ generatedResume.data.personalInfo.phone }}</span>
+              <span *ngIf="generatedResume.data.personalInfo.address"> | {{ generatedResume.data.personalInfo.address }}</span>
+            </div>
+            <div *ngIf="generatedResume.data.personalInfo.linkedIn || generatedResume.data.personalInfo.website" class="links">
+              <span *ngIf="generatedResume.data.personalInfo.linkedIn">{{ generatedResume.data.personalInfo.linkedIn }}</span>
+              <span *ngIf="generatedResume.data.personalInfo.website"> | {{ generatedResume.data.personalInfo.website }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="resume-section">
+          <h3 class="section-title">Professional Summary</h3>
+          <p class="summary-text">{{ generatedResume.generatedContent.enhancedSummary }}</p>
+        </div>
+
+        <!-- Work Experience -->
+        <div *ngIf="generatedResume.generatedContent.optimizedExperience.length > 0" class="resume-section">
+          <h3 class="section-title">Professional Experience</h3>
+          <div *ngFor="let exp of generatedResume.generatedContent.optimizedExperience" class="experience-item">
+            <div class="experience-header">
+              <div class="job-info">
+                <h4 class="job-title">{{ exp.jobTitle }}</h4>
+                <p class="company">{{ exp.company }} | {{ exp.location }}</p>
+              </div>
+              <div class="dates">
+                {{ formatDate(exp.startDate) }} - {{ exp.endDate ? formatDate(exp.endDate) : 'Present' }}
+              </div>
+            </div>
+            <p class="job-description">{{ exp.description }}</p>
+            <ul *ngIf="exp.achievements.length > 0" class="achievements">
+              <li *ngFor="let achievement of exp.achievements">{{ achievement }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div *ngIf="generatedResume.data.skills.length > 0" class="resume-section">
+          <h3 class="section-title">Core Competencies</h3>
+          <div class="skills-display">
+            <div *ngFor="let category of getUniqueCategories()" class="skill-category">
+              <strong>{{ category }}:</strong>
+              <mat-chip-set class="skills-chips">
+                <mat-chip 
+                  *ngFor="let skill of getSkillsByCategory(category)" 
+                  [style.background-color]="getSkillLevelColor(skill.level)"
+                  [style.color]="'white'">
+                  {{ skill.name }} ({{ skill.level }})
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+          </div>
+
+          <!-- Suggested Skills -->
+          <div *ngIf="generatedResume.generatedContent.suggestedSkills.length > 0" class="suggested-skills">
+            <h4>AI Suggested Skills</h4>
+            <mat-chip-set>
+              <mat-chip *ngFor="let skill of generatedResume.generatedContent.suggestedSkills" class="suggested-chip">
+                {{ skill }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div *ngIf="generatedResume.data.education.length > 0" class="resume-section">
+          <h3 class="section-title">Education</h3>
+          <div *ngFor="let edu of generatedResume.data.education" class="education-item">
+            <div class="education-header">
+              <div class="degree-info">
+                <h4>{{ edu.degree }}</h4>
+                <p>{{ edu.institution }}</p>
+              </div>
+              <div class="graduation-year">{{ edu.graduationYear }}</div>
+            </div>
+            <p *ngIf="edu.gpa" class="gpa">GPA: {{ edu.gpa }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generation Info -->
+      <div class="generation-info">
+        <small>
+          <mat-icon>schedule</mat-icon>
+          Generated on {{ generatedResume.createdAt | date:'medium' }}
+        </small>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
