@@ -1,0 +1,188 @@
+<mat-card class="work-experience-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>work</mat-icon>
+      Work Experience
+    </mat-card-title>
+    <mat-card-subtitle>
+      Add your professional work experience and achievements
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Work Experience Form -->
+    <form [formGroup]="workExperienceForm" class="work-experience-form">
+      <!-- Job Title and Company Row -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Job Title</mat-label>
+          <input matInput formControlName="jobTitle" placeholder="Software Engineer" required>
+          <mat-icon matSuffix>badge</mat-icon>
+          <mat-error *ngIf="jobTitle?.hasError('required')">
+            Job title is required
+          </mat-error>
+          <mat-error *ngIf="jobTitle?.hasError('minlength')">
+            Job title must be at least 2 characters long
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Company</mat-label>
+          <input matInput formControlName="company" placeholder="Tech Corp Inc." required>
+          <mat-icon matSuffix>business</mat-icon>
+          <mat-error *ngIf="company?.hasError('required')">
+            Company name is required
+          </mat-error>
+          <mat-error *ngIf="company?.hasError('minlength')">
+            Company name must be at least 2 characters long
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Location -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" placeholder="San Francisco, CA" required>
+        <mat-icon matSuffix>location_on</mat-icon>
+        <mat-error *ngIf="location?.hasError('required')">
+          Location is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Dates Row -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Start Date</mat-label>
+          <input matInput [matDatepicker]="startPicker" formControlName="startDate" required>
+          <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+          <mat-datepicker #startPicker></mat-datepicker>
+          <mat-error *ngIf="startDate?.hasError('required')">
+            Start date is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>End Date</mat-label>
+          <input matInput [matDatepicker]="endPicker" formControlName="endDate" [disabled]="isCurrentJob?.value">
+          <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+          <mat-datepicker #endPicker></mat-datepicker>
+          <mat-error *ngIf="endDate?.hasError('required')">
+            End date is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Current Job Checkbox -->
+      <mat-checkbox formControlName="isCurrentJob" (change)="onCurrentJobChange()" class="current-job-checkbox">
+        I currently work here
+      </mat-checkbox>
+
+      <!-- Job Description -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Job Description</mat-label>
+        <textarea 
+          matInput 
+          formControlName="description" 
+          placeholder="Describe your role, responsibilities, and key contributions..."
+          rows="4"
+          required>
+        </textarea>
+        <mat-error *ngIf="description?.hasError('required')">
+          Job description is required
+        </mat-error>
+        <mat-error *ngIf="description?.hasError('minlength')">
+          Description must be at least 10 characters long
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Achievements Section -->
+      <div class="achievements-section">
+        <div class="achievements-header">
+          <h4>Key Achievements</h4>
+          <button mat-icon-button type="button" (click)="addAchievement()" color="primary">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+
+        <div formArrayName="achievements" class="achievements-list">
+          <div *ngFor="let achievement of achievements.controls; let i = index" class="achievement-item">
+            <mat-form-field appearance="outline" class="achievement-field">
+              <mat-label>Achievement {{i + 1}}</mat-label>
+              <input matInput [formControlName]="i" placeholder="Increased team productivity by 25%">
+              <mat-error *ngIf="achievement.hasError('required')">
+                Achievement description is required
+              </mat-error>
+            </mat-form-field>
+            <button mat-icon-button type="button" (click)="removeAchievement(i)" color="warn">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <p *ngIf="achievements.length === 0" class="no-achievements">
+          No achievements added yet. Click the + button to add your key accomplishments.
+        </p>
+      </div>
+    </form>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button mat-button type="button" (click)="resetForm()" color="warn">
+        <mat-icon>clear</mat-icon>
+        {{ editingIndex >= 0 ? 'Cancel' : 'Clear' }}
+      </button>
+      <button mat-raised-button type="button" (click)="addWorkExperience()" color="primary" [disabled]="workExperienceForm.invalid">
+        <mat-icon>{{ editingIndex >= 0 ? 'save' : 'add' }}</mat-icon>
+        {{ editingIndex >= 0 ? 'Update Experience' : 'Add Experience' }}
+      </button>
+    </div>
+
+    <!-- Existing Work Experiences -->
+    <div *ngIf="workExperiences.length > 0" class="existing-experiences">
+      <h3>Added Work Experiences</h3>
+      
+      <mat-accordion class="experiences-accordion">
+        <mat-expansion-panel *ngFor="let experience of workExperiences; let i = index" class="experience-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <strong>{{ experience.jobTitle }}</strong>
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ experience.company }} • 
+              {{ experience.startDate | date:'MMM yyyy' }} - 
+              {{ experience.isCurrentJob ? 'Present' : (experience.endDate | date:'MMM yyyy') }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <div class="experience-details">
+            <p><strong>Location:</strong> {{ experience.location }}</p>
+            <p><strong>Description:</strong> {{ experience.description }}</p>
+            
+            <div *ngIf="experience.achievements.length > 0" class="achievements-display">
+              <strong>Key Achievements:</strong>
+              <ul>
+                <li *ngFor="let achievement of experience.achievements">{{ achievement }}</li>
+              </ul>
+            </div>
+
+            <div class="experience-actions">
+              <button mat-button (click)="editWorkExperience(i)" color="primary">
+                <mat-icon>edit</mat-icon>
+                Edit
+              </button>
+              <button mat-button (click)="deleteWorkExperience(i)" color="warn">
+                <mat-icon>delete</mat-icon>
+                Delete
+              </button>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <div *ngIf="workExperiences.length === 0" class="no-experiences">
+      <mat-icon>work_off</mat-icon>
+      <p>No work experiences added yet. Add your first work experience using the form above.</p>
+    </div>
+  </mat-card-content>
+</mat-card>

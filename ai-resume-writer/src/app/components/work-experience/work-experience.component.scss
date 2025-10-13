@@ -1,0 +1,265 @@
+.work-experience-card {
+  max-width: 900px;
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+  mat-card-header {
+    margin-bottom: 20px;
+    
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      color: #2c3e50;
+      
+      mat-icon {
+        color: #3498db;
+      }
+    }
+    
+    mat-card-subtitle {
+      color: #7f8c8d;
+      margin-top: 8px;
+    }
+  }
+}
+
+.work-experience-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  flex: 1;
+  
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+.current-job-checkbox {
+  margin: 8px 0;
+  color: #34495e;
+}
+
+.achievements-section {
+  margin-top: 16px;
+  
+  .achievements-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    
+    h4 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 1.1rem;
+    }
+  }
+  
+  .achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .achievement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    
+    .achievement-field {
+      flex: 1;
+    }
+    
+    button {
+      margin-top: 8px;
+    }
+  }
+  
+  .no-achievements {
+    color: #7f8c8d;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    margin: 8px 0;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ecf0f1;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  @media (max-width: 600px) {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+.existing-experiences {
+  margin-top: 32px;
+  
+  h3 {
+    color: #2c3e50;
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+  }
+}
+
+.experiences-accordion {
+  .experience-panel {
+    margin-bottom: 8px;
+    border: 1px solid #ecf0f1;
+    border-radius: 4px;
+    
+    mat-expansion-panel-header {
+      padding: 16px;
+      
+      mat-panel-title {
+        color: #2c3e50;
+        font-weight: 600;
+      }
+      
+      mat-panel-description {
+        color: #7f8c8d;
+        margin-left: 16px;
+      }
+    }
+  }
+}
+
+.experience-details {
+  padding: 16px 0;
+  
+  p {
+    margin: 8px 0;
+    line-height: 1.5;
+    
+    strong {
+      color: #2c3e50;
+    }
+  }
+  
+  .achievements-display {
+    margin: 16px 0;
+    
+    ul {
+      margin: 8px 0 0 16px;
+      
+      li {
+        margin: 4px 0;
+        line-height: 1.4;
+      }
+    }
+  }
+  
+  .experience-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #ecf0f1;
+    
+    button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+}
+
+.no-experiences {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7f8c8d;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .work-experience-card {
+    margin: 10px;
+    
+    mat-card-content {
+      padding: 16px;
+    }
+  }
+  
+  .experience-details {
+    .experience-actions {
+      flex-direction: column;
+      
+      button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+// Custom styling
+.mat-mdc-raised-button.mat-primary {
+  background-color: #3498db;
+  
+  &:hover {
+    background-color: #2980b9;
+  }
+}
+
+.mat-mdc-button.mat-warn {
+  color: #e74c3c;
+  
+  &:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+  }
+}
+
+.mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:hover {
+  background-color: #f8f9fa;
+}
